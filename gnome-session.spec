@@ -2,13 +2,13 @@
 Summary:	Session support tools for the GNOME GUI desktop environment
 Summary(pl.UTF-8):	Programy obsługujęce sesję dla środowiska graficznego GNOME
 Name:		gnome-session
-Version:	49.3
+Version:	50.1
 Release:	1
 Epoch:		1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gnome-session/49/%{name}-%{version}.tar.xz
-# Source0-md5:	995493d23a7064350831cc0b55f49ce8
+Source0:	https://download.gnome.org/sources/gnome-session/50/%{name}-%{version}.tar.xz
+# Source0-md5:	0c02fd88e93b89b8cf09f80637356ca8
 Source1:	polkit-gnome-authentication-agent-1.desktop
 URL:		https://wiki.gnome.org/Projects/SessionManagement
 BuildRequires:	gettext-tools
@@ -28,7 +28,6 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	xmlto
 BuildRequires:	xz
 Requires(post,postun):	glib2 >= 1:2.82.0
-Requires:	dbus-x11
 Requires:	glib2 >= 1:2.82.0
 Requires:	gnome-settings-daemon >= 3.26.0
 Requires:	gnome-shell >= 3.24.0
@@ -65,8 +64,7 @@ graficznego GNOME.
 
 %build
 %meson \
-	-Dsystemduserunitdir=%{systemduserunitdir} \
-	-Dx11=true
+	-Dsystemduserunitdir=%{systemduserunitdir}
 
 %meson_build
 
@@ -119,10 +117,7 @@ fi
 %dir %{_datadir}/gnome-session/sessions
 %{_datadir}/gnome-session/sessions/gnome.session
 %{_datadir}/wayland-sessions/gnome.desktop
-%{_datadir}/wayland-sessions/gnome-wayland.desktop
 %{_datadir}/xdg-desktop-portal/gnome-portals.conf
-%{_datadir}/xsessions/gnome.desktop
-%{_datadir}/xsessions/gnome-xorg.desktop
 %{systemduserunitdir}/gnome-session-basic-services.target
 %{systemduserunitdir}/gnome-session-initialized.target
 %{systemduserunitdir}/gnome-session-manager.target
@@ -130,14 +125,11 @@ fi
 %{systemduserunitdir}/gnome-session-monitor.service
 %{systemduserunitdir}/gnome-session-pre.target
 %{systemduserunitdir}/gnome-session-restart-dbus.service
+%{systemduserunitdir}/gnome-session-services.target
 %{systemduserunitdir}/gnome-session-shutdown.target
 %{systemduserunitdir}/gnome-session-signal-init.service
-%{systemduserunitdir}/gnome-session-wayland.target
-%{systemduserunitdir}/gnome-session-wayland@.target
 %{systemduserunitdir}/gnome-session-x11-services.target
 %{systemduserunitdir}/gnome-session-x11-services-ready.target
-%{systemduserunitdir}/gnome-session-x11.target
-%{systemduserunitdir}/gnome-session-x11@.target
 %{systemduserunitdir}/gnome-session.target
 %{systemduserunitdir}/gnome-session@.target
 %dir %{systemduserunitdir}/app-flatpak-.scope.d
