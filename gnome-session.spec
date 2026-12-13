@@ -2,13 +2,13 @@
 Summary:	Session support tools for the GNOME GUI desktop environment
 Summary(pl.UTF-8):	Programy obsługujęce sesję dla środowiska graficznego GNOME
 Name:		gnome-session
-Version:	50.1
+Version:	51.0
 Release:	1
 Epoch:		1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gnome-session/50/%{name}-%{version}.tar.xz
-# Source0-md5:	0c02fd88e93b89b8cf09f80637356ca8
+Source0:	https://download.gnome.org/sources/gnome-session/51/%{name}-%{version}.tar.xz
+# Source0-md5:	0e6d494c50405bca07f91e54d1785042
 Source1:	polkit-gnome-authentication-agent-1.desktop
 URL:		https://wiki.gnome.org/Projects/SessionManagement
 BuildRequires:	gettext-tools
@@ -28,13 +28,13 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	xmlto
 BuildRequires:	xz
 Requires(post,postun):	glib2 >= 1:2.82.0
-Requires:	glib2 >= 1:2.82.0
+Requires:	glib2%{?_isa} >= 1:2.82.0
 Requires:	gnome-settings-daemon >= 3.26.0
 Requires:	gnome-shell >= 3.24.0
 Requires:	gnome-wm
 Requires:	gsettings-desktop-schemas >= 3.4.0
 Requires:	polkit-gnome >= 0.101
-Requires:	systemd-libs >= 1:248
+Requires:	systemd-libs%{?_isa} >= 1:248
 Requires:	systemd-units >= 1:248
 # needs notification-daemon in fallback mode to function
 Requires:	dbus(org.freedesktop.Notifications)
